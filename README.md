@@ -7,7 +7,12 @@ Created in [T3 Code](https://t3.codes).
 An MT5 candle indicator derived from ThickWick.mq4, with configurable candle
 and wick colors, fixed pixel widths, and a dedicated color for doji wicks.
 
-Compile `Candlestix.mq5` in MT5 MetaEditor, then attach **Candlestix** to a chart.
+Download `Candlestix.ex5` from [GitHub Releases](https://github.com/nrmnqdds/candlestix/releases),
+copy it into the terminal's `MQL5/Indicators` folder, refresh Navigator, and
+attach **Candlestix** to a chart. The repository is private; downloads require
+repository access.
+
+To build from source, compile `Candlestix.mq5` in MT5 MetaEditor.
 The indicator uses MT5's standard-library `Canvas/Canvas.mqh`; no third-party
 runtime dependencies are needed. Compiled `.ex5` files are excluded from Git.
 
@@ -23,10 +28,13 @@ six data-buffer indices remain available through `CopyBuffer`.
 Rendering uses a cached chart projection, skips unchanged bitmap uploads, and
 coalesces rapid events at a 16 ms frame interval.
 
-The source passed MetaEditor's syntax-only check with zero errors and warnings.
-Candle transitions, pixel widths, and redraw scheduling were also checked in
-an extracted-source harness. Visual equivalence and scrolling performance need
+The release binary was compiled with zero errors and zero warnings. Candle
+transitions, pixel widths, and redraw scheduling were also checked in an
+extracted-source harness. Visual equivalence and scrolling performance need
 verification in the target terminal.
+
+See [CHANGELOG.md](CHANGELOG.md) for release history. The first release is `v1.0`;
+the indicator's internal version is `1.00`.
 
 Project-local development skills and their upstream license are in
 `.agents/skills/`. They are not required to compile or run the indicator.

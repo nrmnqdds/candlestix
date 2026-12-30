@@ -8,7 +8,7 @@
 #property indicator_chart_window
 #property indicator_buffers 7
 #property indicator_plots   6
-#property version "2.10"
+#property version "1.00"
 
 #include <Canvas\Canvas.mqh>
 

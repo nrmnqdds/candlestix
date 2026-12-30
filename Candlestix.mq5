@@ -23,13 +23,16 @@
 #property indicator_type5 DRAW_NONE
 #property indicator_type6 DRAW_NONE
 
-input int   CandleWidth = 3;
+input int   CandleWidth = 2;
 input int   WickWidth = 1;
-input color BullCandle = clrSpringGreen;
-input color BearCandle = clrCrimson;
-input color BullWick = clrDarkGray;
-input color BearWick = clrDarkGray;
-input color HighLowColor = clrDarkGray;
+input color BullCandle = clrBlue;
+input color BearCandle = clrRed;
+input color BullWick = clrBlack;
+input color BearWick = clrBlack;
+input color HighLowColor = clrBlack;
+
+// MT5 zoom ranges from 0 (most zoomed out) to 5 (most zoomed in).
+const int ThickCandleScale=1;
 
 // Buffers 0/1: direction-ordered wick endpoints; 2/3: Open/Close.
 // Buffers 4/5: doji Low/High, otherwise EMPTY_VALUE.
@@ -223,12 +226,31 @@ bool RenderCandles()
                                  !SameViewport(view,LastViewport));
    if(!RedrawPending && !geometry_changed)
       return(true);
+   if(view.scale!=ThickCandleScale)
+     {
+      if(ChartStateSaved)
+        {
+         CandleCanvas.Erase(0);
+         CandleCanvas.Update(false);
+         RestoreNativeCandles();
+         ChartRedraw();
+        }
+      LastViewport=view;
+      ViewportValid=true;
+      ProjectionValid=false;
+      LayoutInvalid=false;
+      RedrawPending=false;
+      LastFrameAt=now;
+      return(true);
+     }
    if(!PrepareCanvas(view.width,view.height))
       return(false);
    const int available=(int)MathMin(CalculatedBars,ArraySize(BarTimes));
    if(CalculatedBars>10 && (geometry_changed || !ProjectionValid))
       if(!UpdateProjection(view,available))
          return(false);
+   if(!ChartStateSaved && !HideNativeCandles())
+      return(false);
    CandleCanvas.Erase(0);
    if(CalculatedBars>10)
      {
@@ -314,8 +336,6 @@ int OnInit()
       return(InitializationFailed("create candle drawing surface"));
    CandleCanvas.Erase(0);
    CandleCanvas.Update(false);
-   if(!HideNativeCandles())
-      return(InitializationFailed("hide native chart candles"));
    // Poll viewport movement between chart events; unchanged frames are skipped.
    if(!EventSetMillisecondTimer(16))
       return(InitializationFailed("start canvas refresh timer"));

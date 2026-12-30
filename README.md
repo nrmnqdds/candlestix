@@ -16,13 +16,17 @@ To build from source, compile `Candlestix.mq5` in MT5 MetaEditor.
 The indicator uses MT5's standard-library `Canvas/Canvas.mqh`; no third-party
 runtime dependencies are needed. Compiled `.ex5` files are excluded from Git.
 
-For the visually matched MT4 setup, use `CandleWidth=2`, `WickWidth=1`,
-`BullCandle=Blue`, and `BearCandle=Red`. The original input defaults remain in
-the source; all seven inputs are configurable.
+Defaults are `CandleWidth=2`, `WickWidth=1`, `BullCandle=Blue`,
+`BearCandle=Red`, and black for `BullWick`, `BearWick`, and `HighLowColor`.
+All seven inputs are configurable.
 
-The transparent canvas redraws on ticks, scrolling, zooming, and resizing.
-Native chart prices are hidden while attached, and saved chart settings are
-restored on removal. Exact dojis draw only their high/low wick. The original
+The custom candles appear only at the second-most zoomed-out level
+(`CHART_SCALE=1`, one zoom-in step from fully zoomed out). Other zoom levels
+use the chart's native candles and settings. The transparent canvas redraws
+on ticks, scrolling, zooming, and resizing. Native chart prices are hidden
+only while the custom candles are active, and saved chart settings are
+restored when leaving that zoom level or removing the indicator.
+Exact dojis draw only their high/low wick. The original
 six data-buffer indices remain available through `CopyBuffer`.
 
 Rendering uses a cached chart projection, skips unchanged bitmap uploads, and

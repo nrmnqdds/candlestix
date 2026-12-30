@@ -33,8 +33,10 @@ transitions, pixel widths, and redraw scheduling were also checked in an
 extracted-source harness. Visual equivalence and scrolling performance need
 verification in the target terminal.
 
-See [CHANGELOG.md](CHANGELOG.md) for release history. The first release is `v1.0`;
-the indicator's internal version is `1.00`.
+See [CHANGELOG.md](CHANGELOG.md) for release history and
+[the release guide](docs/RELEASING.md) for the automated release process.
+The existing `v1.0` is the baseline; future releases are prepared by
+release-please and compiled on GitHub-hosted Windows runners.
 
 Project-local development skills and their upstream license are in
 `.agents/skills/`. They are not required to compile or run the indicator.

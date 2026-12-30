@@ -1,0 +1,5 @@
+{
+  "installerUrl": "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe",
+  "installerSha256": "a879492dd9d7b168d0538edd1c0dc5604ca43dc0951825b3501818e8b18f4c93",
+  "compilerVersion": "5.0.0.6416"
+}

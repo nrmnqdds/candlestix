@@ -1,3 +1,4 @@
 # Generated MetaTrader binaries and logs
 *.ex5
 *.log
+artifacts/

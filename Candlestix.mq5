@@ -8,7 +8,10 @@
 #property indicator_chart_window
 #property indicator_buffers 7
 #property indicator_plots   6
-#property version "1.00"
+#define CANDLESTIX_VERSION_MAJOR "1" // x-release-please-major
+#define CANDLESTIX_VERSION_MINOR "0" // x-release-please-minor
+#property version CANDLESTIX_VERSION_MAJOR "." CANDLESTIX_VERSION_MINOR
+#property description "Candlestix v1.0.0" // x-release-please-version
 
 #include <Canvas\Canvas.mqh>
 

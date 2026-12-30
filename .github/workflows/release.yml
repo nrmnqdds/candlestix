@@ -20,7 +20,7 @@ concurrency:
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64, candlestix]
     permissions:
       contents: write
       pull-requests: write
@@ -69,13 +69,13 @@ jobs:
   build-and-publish:
     needs: release
     if: needs.release.outputs.created == 'true'
-    runs-on: windows-2022
+    runs-on: [self-hosted, Windows, X64, candlestix]
     timeout-minutes: 15
     permissions:
       contents: write
     defaults:
       run:
-        shell: pwsh
+        shell: powershell
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -87,9 +87,9 @@ jobs:
         run: |
           $version = (Get-Content -Raw -LiteralPath version.txt).Trim()
           if ($env:RELEASE_TAG -ne "v$version") { throw 'Release tag and version.txt disagree.' }
-      - name: Install verified MetaTrader toolchain
+      - name: Locate isolated MetaTrader toolchain
         id: toolchain
-        run: ./scripts/Install-MetaTrader.ps1
+        run: ./scripts/Resolve-MetaTrader.ps1
       - name: Compile and verify
         run: >-
           ./scripts/Build-Indicator.ps1

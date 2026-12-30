@@ -16,18 +16,19 @@ concurrency:
 
 jobs:
   build:
-    runs-on: windows-2022
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, Windows, X64, candlestix]
     timeout-minutes: 15
     defaults:
       run:
-        shell: pwsh
+        shell: powershell
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Install verified MetaTrader toolchain
+      - name: Locate isolated MetaTrader toolchain
         id: toolchain
-        run: ./scripts/Install-MetaTrader.ps1
+        run: ./scripts/Resolve-MetaTrader.ps1
       - name: Compile and verify
         run: >-
           ./scripts/Build-Indicator.ps1

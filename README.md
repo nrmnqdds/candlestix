@@ -36,7 +36,7 @@ verification in the target terminal.
 See [CHANGELOG.md](CHANGELOG.md) for release history and
 [the release guide](docs/RELEASING.md) for the automated release process.
 The existing `v1.0` is the baseline; future releases are prepared by
-release-please and compiled on GitHub-hosted Windows runners.
+release-please and compiled on the repository's self-hosted Windows VM.
 
 Project-local development skills and their upstream license are in
 `.agents/skills/`. They are not required to compile or run the indicator.

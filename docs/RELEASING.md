@@ -10,7 +10,7 @@
    `version.txt`, the release manifest, and the annotated indicator metadata.
 3. Review and merge that PR when ready to release.
 4. The same workflow creates a draft pinned to the merged source commit, builds
-   on GitHub's `windows-2022` runner, and uploads `Candlestix.ex5`, its SHA-256
+   on the repository's self-hosted Windows runner, and uploads `Candlestix.ex5`, its SHA-256
    checksum, and `build-info.json`.
 5. The draft is published only after compilation and asset verification succeed.
 
@@ -25,7 +25,7 @@ visual testing in MT5.
 ## Credentials and permissions
 
 The workflows use the built-in `GITHUB_TOKEN`; no personal token, broker login,
-or self-hosted runner is required. The repository setting that permits Actions
+or personal access token is required. The repository setting that permits Actions
 to create pull requests must stay enabled. The bot does not approve or merge PRs.
 GitHub may require approval before running checks on a PR created with the
 built-in token. This does not prevent the post-merge release build from running.
@@ -35,16 +35,20 @@ publishing does not depend on another workflow being triggered by a bot event.
 
 ## Compiler provisioning
 
-`ci/toolchain.json` records the official installer URL, its SHA-256 checksum,
-and the expected MetaEditor file version. The installer must have a valid
-MetaQuotes signature. A portable startup initializes the standard include files;
-only processes from that runner's isolated installation directory are stopped.
+Jobs use the labels `self-hosted`, `Windows`, `X64`, and `candlestix`. The
+repository-specific runner is installed at `C:\CandlestixRunner\agent` on
+`DESKTOP-T4QIN4H` and runs as a delayed-auto-start Windows service under
+`NT AUTHORITY\NETWORK SERVICE`. Git is installed under `C:\CandlestixRunner\tools\git`.
 
-The official web installer downloads a rolling payload. If MetaQuotes changes
-the installer or compiler version, CI fails rather than silently accepting a
-different toolchain. Review the signed official download, update the pins, and
-confirm a clean Windows build. Compiler and Canvas header hashes are recorded
-in `build-info.json`; the installer hash alone does not pin its downloaded payload.
+`scripts/Resolve-MetaTrader.ps1` uses an isolated compiler and header copy at
+`C:\CandlestixRunner\toolchain`. Builds do not start, stop, or update the VM's
+installed trading terminal. The initial compiler version is `5.0.0.6410`.
+Compiler and Canvas header hashes are recorded in `build-info.json`.
+
+The VM must stay online and connected to GitHub. It needs no inbound connection
+from GitHub. Tailscale/SSH is used only for administration. Pull requests from
+forks are excluded from builds on this persistent runner; keep runner access
+limited to trusted code and repository collaborators.
 
 ## Retry a failed release build
 

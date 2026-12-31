@@ -177,7 +177,8 @@ bool SameViewport(const ViewportState &a,const ViewportState &b)
           a.price_max==b.price_max);
   }
 
-// Calibrate once per layout change; bar indices account for session gaps.
+// Bar spacing depends on zoom, not pan position. Keep it across drag frames:
+// measuring adjacent bars while the UI moves can produce a false zoom.
 bool UpdateProjection(const ViewportState &view,const int available)
   {
    if(available<2)
@@ -185,21 +186,30 @@ bool UpdateProjection(const ViewportState &view,const int available)
    const int anchor=(int)MathMin(view.left_bar,available-2);
    if(BarTimes[anchor]<=0 || BarTimes[anchor+1]<=0)
       return(false);
-   int x_min,y_min,x_max,y_max,x_older,y_older;
+   int x_min,y_min,x_max,y_max;
    const datetime stamp=(datetime)BarTimes[anchor];
    if(!ChartTimePriceToXY(0,0,stamp,view.price_min,x_min,y_min) ||
-      !ChartTimePriceToXY(0,0,stamp,view.price_max,x_max,y_max) ||
-      !ChartTimePriceToXY(0,0,(datetime)BarTimes[anchor+1],
-                          view.price_min,x_older,y_older))
+      !ChartTimePriceToXY(0,0,stamp,view.price_max,x_max,y_max))
       return(false);
-   if(x_min<=x_older || y_min<=y_max)
+   if(y_min<=y_max)
       return(false);
+   int spacing=PixelsPerBar;
+   if(spacing<=0 || !ViewportValid || LastViewport.scale!=view.scale)
+     {
+      int x_older,y_older;
+      if(!ChartTimePriceToXY(0,0,(datetime)BarTimes[anchor+1],
+                            view.price_min,x_older,y_older) ||
+         x_min<=x_older || x_min!=x_max || y_min!=y_older)
+         return(false);
+      spacing=x_min-x_older;
+     }
+   const double price_scale=(double)(y_max-y_min)/(view.price_max-view.price_min);
    AnchorBar=anchor;
    AnchorX=x_min;
-   PixelsPerBar=x_min-x_older;
+   PixelsPerBar=spacing;
    YAtPriceMin=y_min;
    ProjectionPriceMin=view.price_min;
-   PixelsPerPrice=(double)(y_max-y_min)/(view.price_max-view.price_min);
+   PixelsPerPrice=price_scale;
    ProjectionValid=true;
    return(true);
   }

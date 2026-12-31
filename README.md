@@ -23,13 +23,11 @@ access to download. You can also find the file on the [latest release page](http
 
 ## Preview
 
-> **Chart screenshot coming soon.**
->
-> This space is reserved for a screenshot of Candlestix running in MetaTrader 5.
+> <img width="1742" height="732" alt="qm+fakeout" src="https://github.com/user-attachments/assets/88eb483d-17ce-489b-98b8-6b28adeb1763" />
+> QM + fakeout before
 
-<!-- To add your screenshot: edit this README on GitHub, select the placeholder
-blockquote above, and drag or paste your screenshot into the editor to replace it.
-Give the image descriptive alt text, e.g. "Candlestix indicator on an MT5 chart". -->
+> <img width="1742" height="732" alt="king sr flip" src="https://github.com/user-attachments/assets/acb9052f-ebe9-4527-8d73-f116a13ac077" />
+> QM + fakeout after
 
 ## Build from source
 

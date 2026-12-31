@@ -11,7 +11,7 @@
 #define CANDLESTIX_VERSION_MAJOR "1" // x-release-please-major
 #define CANDLESTIX_VERSION_MINOR "0" // x-release-please-minor
 #property version CANDLESTIX_VERSION_MAJOR "." CANDLESTIX_VERSION_MINOR
-#property description "Candlestix v1.0.1" // x-release-please-version
+#property description "Candlestix v1.0.2" // x-release-please-version
 
 #include <Canvas\Canvas.mqh>
 

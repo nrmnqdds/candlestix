@@ -137,8 +137,12 @@ bool PrepareCanvas(const int width,const int height)
       if(!CandleCanvas.CreateBitmapLabel(0,0,CanvasName,0,0,width,height,
                                          COLOR_FORMAT_ARGB_NORMALIZE))
          return(false);
-      // Keep chart annotations in front of the candle canvas.
+      // Visual background and click priority are independent in MT5.
+      // Non-selectable bitmaps still intercept clicks, including transparent
+      // pixels. Stay below drawings' default priority (0), even when the
+      // canvas is created again after those drawings already exist.
       if(!ObjectSetInteger(0,CanvasName,OBJPROP_BACK,true) ||
+         !ObjectSetInteger(0,CanvasName,OBJPROP_ZORDER,-1) ||
          !ObjectSetInteger(0,CanvasName,OBJPROP_SELECTABLE,false) ||
          !ObjectSetInteger(0,CanvasName,OBJPROP_HIDDEN,true) ||
          !ObjectSetString(0,CanvasName,OBJPROP_TOOLTIP,"\n"))

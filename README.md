@@ -31,6 +31,8 @@ six data-buffer indices remain available through `CopyBuffer`.
 
 Rendering uses a cached chart projection, skips unchanged bitmap uploads, and
 coalesces rapid events at a 16 ms frame interval.
+The canvas uses a lower mouse-click priority than chart drawings so horizontal
+lines, rectangles, and other annotations remain selectable.
 
 The release binary was compiled with zero errors and zero warnings. Candle
 transitions, pixel widths, and redraw scheduling were also checked in an
